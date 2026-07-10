@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YashChessNet — Play Against Your Engine</title>
+    <meta name="description" content="Play chess against a custom neural network engine with real-time evaluation">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">♞</span>
+                <span class="logo-text">YashChessNet</span>
+            </div>
+            <div class="header-controls">
+                <div id="connection-dot" class="status-dot offline"></div>
+                <button id="btn-new" class="btn btn-primary" onclick="newGame()">New Game</button>
+                <button id="btn-flip" class="btn btn-ghost" onclick="flipBoard()">⇅ Flip</button>
+            </div>
+        </header>
+
+        <!-- Main Layout -->
+        <main class="main-layout">
+            <!-- Eval Bar -->
+            <div class="eval-bar-container">
+                <div class="eval-bar">
+                    <div id="eval-white" class="eval-white" style="height:50%"></div>
+                </div>
+                <div id="eval-label" class="eval-label">0.0</div>
+            </div>
+
+            <!-- Board -->
+            <div class="board-wrapper">
+                <div class="board-coords-top" id="coords-top"></div>
+                <div class="board-with-ranks">
+                    <div class="board-coords-left" id="coords-left"></div>
+                    <div id="board" class="board"></div>
+                </div>
+                <div id="engine-thinking" class="thinking-bar hidden">
+                    <div class="thinking-pulse"></div>
+                    <span>Engine thinking…</span>
+                </div>
+            </div>
+
+            <!-- Side Panel -->
+            <div class="side-panel">
+                <!-- Game Setup -->
+                <div class="panel-card">
+                    <div class="panel-title">Game Setup</div>
+                    <div class="setup-row">
+                        <label>Play as</label>
+                        <select id="color-select" class="select">
+                            <option value="white">White</option>
+                            <option value="black">Black</option>
+                        </select>
+                    </div>
+                    <div class="setup-row">
+                        <label>Engine Time</label>
+                        <select id="time-select" class="select">
+                            <option value="5">5 sec</option>
+                            <option value="10" selected>10 sec</option>
+                            <option value="20">20 sec</option>
+                            <option value="30">30 sec</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Move List -->
+                <div class="panel-card moves-card">
+                    <div class="panel-title">Moves</div>
+                    <div id="move-list" class="move-list"></div>
+                </div>
+
+                <!-- Engine Info -->
+                <div class="panel-card">
+                    <div class="panel-title">Engine Info</div>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Depth</span>
+                            <span id="engine-depth" class="info-value">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Nodes</span>
+                            <span id="engine-nodes" class="info-value">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Time</span>
+                            <span id="engine-time" class="info-value">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Eval</span>
+                            <span id="engine-eval" class="info-value mono">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stockfish Comparison -->
+                <div class="panel-card">
+                    <div class="panel-title">vs Stockfish</div>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">SF Move</span>
+                            <span id="sf-move" class="info-value mono">—</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">SF Eval</span>
+                            <span id="sf-eval" class="info-value mono">—</span>
+                        </div>
+                        <div class="info-item full-width">
+                            <span class="info-label">Agrees?</span>
+                            <span id="sf-agree" class="info-value">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status -->
+                <div id="status-bar" class="status-bar">Ready</div>
+            </div>
+        </main>
+
+        <!-- Promotion Dialog -->
+        <div id="promo-overlay" class="overlay hidden">
+            <div class="promo-dialog">
+                <div class="promo-title">Promote to</div>
+                <div id="promo-pieces" class="promo-pieces"></div>
+            </div>
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div id="gameover-overlay" class="overlay hidden">
+            <div class="gameover-dialog">
+                <div id="gameover-title" class="gameover-title">Game Over</div>
+                <div id="gameover-msg" class="gameover-msg"></div>
+                <button class="btn btn-primary" onclick="newGame(); document.getElementById('gameover-overlay').classList.add('hidden')">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

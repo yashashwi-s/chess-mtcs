@@ -1,7 +1,3 @@
-# Binaries
-alphazero_engine
-*.exe
-
 # Checkpoints (large model files)
 ml/checkpoints/
 
@@ -10,9 +6,9 @@ __pycache__/
 *.pyc
 *.egg-info/
 
-# Node
-frontend/node_modules/
-frontend/.next/
+# Data (large files)
+data/*.npz
+data/*.pgn
 
 # OS
 .DS_Store
